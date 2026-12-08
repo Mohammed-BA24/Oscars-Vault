@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oscars Vault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top bar with title + navigation -->
+  <header class="top-bar">
+    <div class="logo">Oscars Vault</div>
+    <nav>
+      <button class="nav-btn" onclick="showPage('homePage')">Home</button>
+      <button class="nav-btn" onclick="showPage('aboutPage')">About Us</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================== HOME PAGE =================== -->
+    <section id="homePage" class="page active">
+      <h1 class="main-title">WELCOME TO OSCARS VAULT</h1>
+      <p class="subtitle">
+        Choose a category, then pick a year from 2000 to 2025 to see which movie
+        won the Oscar.
+      </p>
+
+      <div class="button-row">
+        <button class="gold-btn" onclick="chooseCategory('animation')">
+          Animation
+        </button>
+        <button class="gold-btn" onclick="chooseCategory('live')">
+          Live-Action Film
+        </button>
+      </div>
+    </section>
+
+    <!-- =================== YEAR PAGE =================== -->
+    <section id="yearPage" class="page">
+      <h2 class="section-title">Select a Year</h2>
+      <p class="subtitle">
+        Category: <span id="categoryLabel"></span>
+      </p>
+
+      <div class="card">
+        <div id="yearButtons" class="year-grid"></div>
+      </div>
+
+      <button class="gold-btn" onclick="showPage('homePage')">⬅ Back Home</button>
+    </section>
+
+    <!-- =================== RESULT PAGE =================== -->
+    <section id="resultPage" class="page">
+      <h2 class="section-title">Oscar Winner</h2>
+
+      <!-- Winner + Poster side-by-side -->
+      <div class="card result-layout">
+        <div class="result-text">
+          <h3 id="resultYear"></h3>
+          <p id="resultCategory"></p>
+          <h2 id="movieTitle" class="winner-title"></h2>
+          <p id="criticReview" class="critic-review"></p>
+        </div>
+
+        <div class="result-poster">
+          <!-- 👇 Poster image (2010–2025). Make sure files exist in same folder -->
+          <img id="moviePoster" src="" alt="Movie Poster" />
+        </div>
+      </div>
+
+      <!-- Reviews block -->
+      <div class="card reviews-card">
+        <h3 class="section-title small">Reviews</h3>
+
+        <div class="critic-block">
+          <h4>Our Review</h4>
+          <p id="criticExtra" class="critic-extra">
+            This section highlights why this movie stands out as an Oscar winner.
+          </p>
+        </div>
+
+        <div class="user-reviews-block">
+          <h4>User Reviews</h4>
+          <div id="userReviewsList"></div>
+        </div>
+
+        <div class="review-form-block">
+          <h4>Write Your Review</h4>
+          <!-- Review 2: user writes it -->
+          <form id="reviewForm" onsubmit="submitReview(event)">
+            <input
+              type="text"
+              id="reviewName"
+              placeholder="Your name (optional)"
+              class="review-input"
+            />
+            <textarea
+              id="reviewText"
+              class="review-textarea"
+              placeholder="Write your review here..."
+              required
+            ></textarea>
+            <button type="submit" class="gold-btn small-btn">Submit Review</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button class="gold-btn" onclick="showPage('yearPage')">
+          ⬅ Choose Another Year
+        </button>
+        <button class="gold-btn" onclick="showPage('homePage')">
+          🏠 Home
+        </button>
+      </div>
+    </section>
+
+    <!-- =================== ABOUT US PAGE =================== -->
+    <section id="aboutPage" class="page">
+      <h2 class="section-title">About Us</h2>
+
+      <div class="card">
+        <p class="subtitle">
+          We created this website because we love movies and the Oscars.
+          Our goal is to make it easy to explore Oscar-winning films from
+          Animation and Live-Action categories between 2000 and 2025.
+        </p>
+      </div>
+
+      <h3 class="section-title small">Meet The Team</h3>
+
+      <div class="team-list">
+        <div class="team-card">
+          <h4>Person 1: Mohammed Abdulaal</h4>
+          <p class="fav-title">Favorite Movies:</p>
+          <ul>
+            <li>Interstellar</li>
+            <li>Oppenheimer</li>
+            <li>Tenet</li>
+          </ul>
+        </div>
+
+        <div class="team-card">
+          <h4>Person 2: Saif Salamah</h4>
+          <p class="fav-title">Favorite Movies:</p>
+          <ul>
+            <li>Fear &amp; Loathing in Las Vegas</li>
+            <li>28 Days Later</li>
+            <li>Nothing But Trouble</li>
+          </ul>
+        </div>
+
+        <div class="team-card">
+          <h4>Person 3: Omar Abdualdayem</h4>
+          <p class="fav-title">Favorite Movies:</p>
+          <ul>
+            <li>Whisper of the Heart</li>
+            <li>Whiplash</li>
+            <li>The Hateful Eight</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="gold-btn" onclick="showPage('homePage')">Back to Home</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
